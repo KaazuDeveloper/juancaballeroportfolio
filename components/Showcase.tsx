@@ -12,7 +12,7 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { ComanderoScreen, Laptop, Phone, TpvScreen } from "./Devices";
+import { Laptop, Phone, TiendaMovilScreen, TiendaScreen } from "./Devices";
 import { ease } from "./ui";
 
 const Studio = dynamic(() => import("./three/Studio"), { ssr: false });
@@ -37,11 +37,11 @@ function Fallback() {
     <div className="flex h-full items-center justify-center px-5">
       <div className="relative w-full max-w-[760px]">
         <Laptop>
-          <TpvScreen />
+          <TiendaScreen />
         </Laptop>
         <div className="absolute bottom-[-4%] left-[-4%] w-[24%]">
           <Phone>
-            <ComanderoScreen />
+            <TiendaMovilScreen />
           </Phone>
         </div>
       </div>

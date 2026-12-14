@@ -2,8 +2,8 @@
 
 import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion, type MotionStyle } from "framer-motion";
-import { ChartColumn, Check, ChevronRight, FileText, Filter, Minus, MousePointer2, Plus, Search } from "lucide-react";
-import { TESTS, order, products, ticket } from "@/lib/demo";
+import { ChartColumn, Check, ChevronRight, FileText, Filter, MousePointer2, Search } from "lucide-react";
+import { TESTS } from "@/lib/demo";
 import { Playfair_Display } from "next/font/google";
 
 const serif = Playfair_Display({ subsets: ["latin"], weight: "400", display: "swap" });
@@ -59,116 +59,6 @@ export function Phone({ children }: { children: ReactNode }) {
           {children}
         </Fit>
         <div className="absolute left-1/2 top-[1.6%] h-[3.6%] w-[31%] -translate-x-1/2 rounded-full bg-black" />
-      </div>
-    </div>
-  );
-}
-
-export function TpvScreen() {
-  return (
-    <div className="flex h-full flex-col bg-[#f2f3f5] font-sans text-[#1d1d1f]">
-      <div className="flex h-11 items-center justify-between bg-[#1f2a37] px-5 text-[14px] text-white">
-        <span className="font-semibold">TPV · Hostelería</span>
-        <span className="opacity-70">Mesa 4 · Terraza</span>
-        <span className="tabular-nums opacity-70">21:42</span>
-      </div>
-      <div className="flex min-h-0 flex-1 gap-4 p-4">
-        <div className="flex flex-1 flex-col">
-          <div className="mb-3 flex gap-2 text-[13px] font-medium">
-            {["Bebidas", "Cafés", "Raciones", "Postres"].map((c, i) => (
-              <span
-                key={c}
-                className={`rounded-md px-4 py-2 ${i === 2 ? "bg-[#0071e3] text-white" : "bg-white text-[#3a3a3c]"}`}
-              >
-                {c}
-              </span>
-            ))}
-          </div>
-          <div className="grid flex-1 grid-cols-4 gap-2.5">
-            {products.map((p) => (
-              <div key={p.name} className="flex flex-col justify-between rounded-lg bg-white p-3 shadow-sm">
-                <span className="h-1.5 w-8 rounded-full" style={{ background: p.color }} />
-                <div>
-                  <p className="text-[14px] font-semibold leading-tight">{p.name}</p>
-                  <p className="mt-0.5 text-[13px] tabular-nums text-[#6e6e73]">{p.price} €</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="flex w-[260px] flex-col rounded-lg bg-white p-4 shadow-sm">
-          <p className="text-[15px] font-semibold">Ticket</p>
-          <div className="mt-3 flex-1 space-y-2.5 text-[14px]">
-            {ticket.map((t) => (
-              <div key={t.name} className="flex justify-between">
-                <span>
-                  <span className="text-[#6e6e73]">{t.qty}×</span> {t.name}
-                </span>
-                <span className="tabular-nums">{t.total}</span>
-              </div>
-            ))}
-          </div>
-          <div className="border-t border-[#e5e5ea] pt-3">
-            <div className="flex items-baseline justify-between">
-              <span className="text-[14px] text-[#6e6e73]">Total</span>
-              <span className="text-[26px] font-semibold tabular-nums tracking-tight">16,10 €</span>
-            </div>
-            <div className="mt-3 flex h-12 items-center justify-center rounded-lg bg-[#34c759] text-[16px] font-semibold text-white">
-              Cobrar
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function ComanderoScreen() {
-  return (
-    <div className="flex h-full flex-col bg-[#f2f2f7] font-sans text-[#1d1d1f]">
-      <div className="px-5 pb-3 pt-[64px]">
-        <p className="text-[15px] text-[#6e6e73]">Terraza · 3 comensales</p>
-        <p className="text-[34px] font-bold tracking-tight">Mesa 4</p>
-        <div className="mt-3 flex rounded-[9px] bg-[#e3e3e8] p-[2px] text-[13px] font-medium">
-          {["Todo", "Bebidas", "Raciones", "Postres"].map((c, i) => (
-            <span
-              key={c}
-              className={`flex-1 rounded-[7px] py-1.5 text-center ${i === 0 ? "bg-white shadow-sm" : ""}`}
-            >
-              {c}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className="mx-4 overflow-hidden rounded-[14px] bg-white">
-        {order.map((o, i) => (
-          <div
-            key={o.name}
-            className={`flex items-center gap-3 px-4 py-3 ${i > 0 ? "border-t border-[#e5e5ea]" : ""}`}
-          >
-            <div className="flex-1">
-              <p className="text-[16px] font-medium">{o.name}</p>
-              <p className="text-[13px] text-[#8e8e93]">
-                {o.note} · {o.price} €
-              </p>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <span className="flex size-7 items-center justify-center rounded-full bg-[#f2f2f7] text-[#0071e3]">
-                <Minus className="size-3.5" strokeWidth={3} />
-              </span>
-              <span className="w-3 text-center text-[16px] font-semibold tabular-nums">{o.qty}</span>
-              <span className="flex size-7 items-center justify-center rounded-full bg-[#0071e3] text-white">
-                <Plus className="size-3.5" strokeWidth={3} />
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-auto px-4 pb-9">
-        <div className="flex h-[52px] items-center justify-between rounded-[14px] bg-[#0071e3] px-5 text-white">
-          <span className="text-[16px] font-semibold">Enviar a cocina</span>
-          <span className="text-[16px] font-semibold tabular-nums">16,10 €</span>
-        </div>
       </div>
     </div>
   );

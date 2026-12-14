@@ -120,23 +120,6 @@ export const projects: Project[] = [
     repo: "https://github.com/KaazuDeveloper/cajonescaballero",
   },
   {
-    title: "TPV y comandero",
-    category: "otro",
-    icon: "store",
-    tint: "green",
-    kind: "Hostelería · escritorio y móvil",
-    year: "2025",
-    context: "Soluciones Informáticas M.J",
-    summary:
-      "El sistema de punto de venta con el que bares y restaurantes trabajan cada día, y el comandero con el que los camareros toman las comandas desde el móvil.",
-    details: [
-      "TPV de escritorio en .NET con Windows Forms y componentes de Telerik.",
-      "Comandero en Flutter, compilado para Android e iOS desde un solo código.",
-      "El comandero se conecta a un servidor ASP.NET del que obtiene los datos.",
-    ],
-    stack: [".NET", "Windows Forms", "Telerik", "Flutter", "ASP.NET"],
-  },
-  {
     title: "ERP y servicios web",
     category: "webapp",
     icon: "building",
@@ -224,7 +207,7 @@ export const timeline: TimelineItem[] = [
     from: "2025-10",
     to: null,
     period: "Oct 2025 — hoy",
-    note: "TPV para hostelería y comandero móvil con Flutter.",
+    note: "Aplicaciones de escritorio y móvil con .NET y Flutter.",
   },
   {
     org: "Iconos Software",
@@ -269,9 +252,9 @@ export const timeline: TimelineItem[] = [
 ];
 
 export const platforms = [
-  { label: "Escritorio", name: "Windows", note: "TPV y ERP con .NET y Windows Forms", tint: "blue" },
+  { label: "Escritorio", name: "Windows", note: "ERP y aplicaciones con .NET y Windows Forms", tint: "blue" },
   { label: "Navegador", name: "Web", note: "Angular, Vue.js, PHP y ASP.NET", tint: "teal" },
-  { label: "Móvil", name: "Android", note: "Comandero con Flutter", tint: "green" },
+  { label: "Móvil", name: "Android", note: "Apps multiplataforma con Flutter", tint: "green" },
   { label: "Móvil", name: "iOS", note: "La misma app, desde el mismo código", tint: "indigo" },
 ] as const;
 

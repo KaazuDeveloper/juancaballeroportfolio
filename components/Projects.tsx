@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Activity, ArrowUpRight, Building2, Camera, Check, ChevronLeft, ChevronRight, Dices, Gamepad2, ShoppingBag, Smartphone, Store, X } from "lucide-react";
 import { profile, projects, type Game, type Project } from "@/lib/content";
 import {
-  ComanderoScreen,
   DashboardScreen,
   ElkPipelineScreen,
   ErpScreen,
@@ -17,7 +16,6 @@ import {
   SeleniumScreen,
   TiendaMovilScreen,
   TiendaScreen,
-  TpvScreen,
   TrasLaPantallaMovilScreen,
   TrasLaPantallaScreen,
 } from "./Devices";
@@ -118,7 +116,7 @@ export function Projects() {
           <h3 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold tracking-[-0.03em]">Más proyectos.</h3>
           <p className="mt-1.5 text-[17px] text-ink-2 md:text-[19px]">Software de empresa, datos y videojuegos.</p>
         </Reveal>
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {resto.map((p, i) => {
             const I = ICONOS[p.icon];
             return (
@@ -510,18 +508,13 @@ function Modal({ project: p, onClose }: { project: Project; onClose: () => void 
 
         {p.icon === "activity" && <ElkFigures />}
 
-        {(p.icon === "store" || p.icon === "building") && (
+        {p.icon === "building" && (
           <div className="mt-8 border-t border-line pt-8">
             <p className="text-[17px] font-semibold">Cómo es</p>
             <div className="relative mt-5 pb-[8%]">
-              <Screen>{p.icon === "store" ? <TpvScreen /> : <ErpScreen />}</Screen>
-              {p.icon === "store" && (
-                <div className="absolute bottom-0 right-[-2%] w-[22%]">
-                  <Phone>
-                    <ComanderoScreen />
-                  </Phone>
-                </div>
-              )}
+              <Screen>
+                <ErpScreen />
+              </Screen>
             </div>
             <p className="mt-6 text-[13px] text-ink-3">Ilustración propia; no muestra datos reales de la empresa.</p>
           </div>
