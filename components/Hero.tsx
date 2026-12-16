@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ChevronDown, Download } from "lucide-react";
 import { profile } from "@/lib/content";
+import { useI18n } from "@/lib/i18n";
 import { PillButton, ease } from "./ui";
 
 const up = (delay: number) => ({
@@ -36,14 +37,15 @@ function TechStrip() {
 }
 
 export function Hero() {
+  const { lang, t } = useI18n();
   return (
     <section
       id="top"
       className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-paper px-5 pb-24 pt-28 text-center"
     >
       <div className="relative flex w-full flex-col items-center">
-        <motion.p {...up(0)} className="text-[19px] font-semibold text-[#bf4800] md:text-[24px]">
-          {profile.role}
+        <motion.p {...up(0)} className="text-[19px] font-semibold text-[#bf4800] dark:text-[#ff9a55] md:text-[24px]">
+          {t(profile.role)}
         </motion.p>
         <motion.h1
           {...up(0.1)}
@@ -55,14 +57,14 @@ export function Hero() {
           {...up(0.18)}
           className="mx-auto mt-6 max-w-[900px] text-balance font-display text-[clamp(1.5rem,3.4vw,2.6rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-ink-2"
         >
-          Software que se usa cada día en negocios de{" "}
-          <span className="text-ink">toda la provincia de Córdoba.</span>
+          {t("Software que se usa cada día en negocios de")}{" "}
+          <span className="text-ink">{t("toda la provincia de Córdoba.")}</span>
         </motion.p>
         <motion.div {...up(0.26)} className="mt-10 flex flex-wrap items-center justify-center gap-3 md:gap-4">
-          <PillButton href="#proyectos">Ver proyectos</PillButton>
-          <PillButton href={profile.cv} variant="outline" download>
+          <PillButton href="#proyectos">{t("Ver proyectos")}</PillButton>
+          <PillButton href={profile.cv[lang]} variant="outline" download>
             <Download className="size-4" strokeWidth={2.2} />
-            Descargar CV
+            {t("Descargar CV")}
           </PillButton>
         </motion.div>
         <TechStrip />
@@ -70,7 +72,7 @@ export function Hero() {
 
       <motion.a
         href="#showcase"
-        aria-label="Bajar"
+        aria-label={t("Bajar")}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}

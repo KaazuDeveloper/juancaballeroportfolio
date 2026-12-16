@@ -8,9 +8,8 @@ export const profile = {
   github: "https://github.com/KaazuDeveloper",
   repo: "https://github.com/KaazuDeveloper/juancaballeroportfolio",
   itch: "https://itch.io/profile/kaazu-13",
-  cv: "/cv-juan-caballero.pdf",
+  cv: { es: "/cv-juan-caballero.pdf", en: "/cv-juan-caballero-en.pdf" },
   languages: "ES · EN · IT",
-  currently: "Soluciones Informáticas M.J",
   year: "2026",
 };
 
@@ -131,10 +130,10 @@ export const projects: Project[] = [
       "Desarrollo y mantenimiento de un ERP en producción, de sus servicios web y de las aplicaciones web conectadas a él.",
     details: [
       "Librerías en .NET 8 y aplicaciones de escritorio con Windows Forms.",
-      "Aplicaciones web con Angular, MySQL, PHP y JavaScript.",
+      "Aplicaciones web con Angular, SQL Server, PHP y JavaScript.",
       "Desarrollo y mantenimiento de servicios web.",
     ],
-    stack: [".NET 8", "Angular", "MySQL", "PHP"],
+    stack: [".NET 8", "Angular", "SQL Server", "PHP"],
   },
   {
     title: "Monitorización con ELK",
@@ -205,8 +204,8 @@ export const timeline: TimelineItem[] = [
     place: "Córdoba",
     kind: "trabajo",
     from: "2025-10",
-    to: null,
-    period: "Oct 2025 — hoy",
+    to: "2026-12",
+    period: "Oct 2025 — Dic 2026",
     note: "Aplicaciones de escritorio y móvil con .NET y Flutter.",
   },
   {
@@ -217,7 +216,7 @@ export const timeline: TimelineItem[] = [
     from: "2024-09",
     to: "2025-10",
     period: "Sep 2024 — Oct 2025",
-    note: "ERP, servicios web y aplicaciones con .NET, Angular y MySQL.",
+    note: "ERP, servicios web y aplicaciones con .NET, Angular y SQL Server.",
   },
   {
     org: "Tesar S.p.A",
@@ -269,7 +268,7 @@ export const stack = [
   },
   {
     group: "Datos y calidad",
-    items: ["MySQL", "Elasticsearch", "Logstash", "Kibana", "Selenium"],
+    items: ["SQL Server", "MySQL", "Elasticsearch", "Logstash", "Kibana", "Selenium"],
   },
   {
     group: "Juegos",

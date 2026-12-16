@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Activity, ArrowUpRight, Building2, Camera, Check, ChevronLeft, ChevronRight, Dices, Gamepad2, ShoppingBag, Smartphone, Store, X } from "lucide-react";
-import { profile, projects, type Game, type Project } from "@/lib/content";
+import { profile, projects as allProjects, type Game, type Project } from "@/lib/content";
+import { useI18n } from "@/lib/i18n";
 import {
   DashboardScreen,
   ElkPipelineScreen,
@@ -20,8 +21,6 @@ import {
   TrasLaPantallaScreen,
 } from "./Devices";
 import { Reveal, ease } from "./ui";
-
-const byIcon = (icon: Project["icon"]) => projects.find((p) => p.icon === icon)!;
 
 /* Iconos y colores de las tarjetas pequeñas. */
 const ICONOS: Record<Project["icon"], typeof Store> = {
@@ -46,6 +45,9 @@ const TINTES: Record<Project["tint"], string> = {
 };
 
 export function Projects() {
+  const { t, tr } = useI18n();
+  const projects = tr(allProjects);
+  const byIcon = (icon: Project["icon"]) => projects.find((p) => p.icon === icon)!;
   const [open, setOpen] = useState<Project | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -94,11 +96,10 @@ export function Projects() {
     <section id="proyectos" className="scroll-mt-20 overflow-hidden bg-mist px-3 py-20 md:px-5 md:py-28">
       <Reveal className="mx-auto max-w-[980px] px-2 text-center">
         <h2 className="font-display text-[clamp(2.5rem,6vw,4rem)] font-semibold tracking-[-0.035em]">
-          Proyectos.
+          {t("Proyectos.")}
         </h2>
         <p className="mx-auto mt-3 max-w-[620px] text-pretty text-[19px] leading-[1.45] text-ink-2 md:text-[21px]">
-          La mayoría son proyectos de empresa, así que su código no es público. Esto es lo que hacen y
-          con qué están construidos.
+          {t("La mayoría son proyectos de empresa, así que su código no es público. Esto es lo que hacen y con qué están construidos.")}
         </p>
       </Reveal>
 
@@ -113,8 +114,8 @@ export function Projects() {
       {/* El resto, en cuadrados compactos */}
       <div className="mx-auto mt-20 max-w-[1240px] md:mt-24">
         <Reveal className="mb-6 px-2 text-center md:mb-8">
-          <h3 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold tracking-[-0.03em]">Más proyectos.</h3>
-          <p className="mt-1.5 text-[17px] text-ink-2 md:text-[19px]">Software de empresa, datos y videojuegos.</p>
+          <h3 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold tracking-[-0.03em]">{t("Más proyectos.")}</h3>
+          <p className="mt-1.5 text-[17px] text-ink-2 md:text-[19px]">{t("Software de empresa, datos y videojuegos.")}</p>
         </Reveal>
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {resto.map((p, i) => {
@@ -125,9 +126,9 @@ export function Projects() {
                   <button
                     type="button"
                     onClick={(e) => show(p, e.currentTarget)}
-                    className="group flex h-full w-full flex-col items-start rounded-[22px] bg-paper p-4 text-left transition-all duration-300 sm:p-6 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] lg:aspect-square"
+                    className="group flex h-full w-full flex-col items-start rounded-[22px] bg-card p-4 text-left transition-all duration-300 sm:p-6 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] lg:aspect-square"
                   >
-                    <span className={`flex size-11 items-center justify-center rounded-[12px] ${TINTES[p.tint]}`}>
+                    <span className={`flex size-11 items-center justify-center rounded-[12px] dark:brightness-150 ${TINTES[p.tint]}`}>
                       <I className="size-[22px]" strokeWidth={1.9} />
                     </span>
                     <span className="mt-4 text-[12px] font-semibold leading-[1.3] text-ink-2 sm:mt-5 sm:text-[13px]">
@@ -136,7 +137,7 @@ export function Projects() {
                     <h4 className="mt-1 font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[21px]">{p.title}</h4>
                     <span className="mt-2 line-clamp-3 hidden text-[15px] leading-[1.4] text-ink-2 sm:block">{p.summary}</span>
                     <span className="mt-auto inline-flex items-center gap-0.5 pt-3 text-[14px] text-link group-hover:underline sm:pt-4 sm:text-[15px]">
-                      Más información
+                      {t("Más información")}
                       <ChevronRight className="size-4 translate-y-px" strokeWidth={2.2} />
                     </span>
                   </button>
@@ -166,6 +167,7 @@ function Dispositivos({ children, movil, movilDerecha }: { children: ReactNode; 
 
 /* Carrusel con desplazamiento nativo (se arrastra con el dedo), flechas y puntos. */
 function Carrusel({ children }: { children: ReactNode[] }) {
+  const { t } = useI18n();
   const pista = useRef<HTMLDivElement>(null);
   const [actual, setActual] = useState(0);
   const total = children.length;
@@ -206,7 +208,7 @@ function Carrusel({ children }: { children: ReactNode[] }) {
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-[6vw] pb-2 [scrollbar-width:none] md:px-[max(40px,calc((100vw-1120px)/2))] [&::-webkit-scrollbar]:hidden"
       >
         {children.map((hijo, i) => (
-          <div key={i} className="w-[88vw] max-w-[1120px] shrink-0 snap-center md:w-[min(1120px,84vw)]" aria-roledescription="diapositiva" aria-label={`${i + 1} de ${total}`}>
+          <div key={i} className="w-[88vw] max-w-[1120px] shrink-0 snap-center md:w-[min(1120px,84vw)]" aria-roledescription={t("diapositiva")} aria-label={`${i + 1} ${t("de")} ${total}`}>
             {hijo}
           </div>
         ))}
@@ -217,8 +219,8 @@ function Carrusel({ children }: { children: ReactNode[] }) {
             type="button"
             onClick={() => ir(Math.max(0, actual - 1))}
             disabled={actual === 0}
-            aria-label="Proyecto anterior"
-            className="flex size-10 items-center justify-center rounded-full bg-[#e8e8ed] text-ink transition-colors hover:bg-[#dcdce1] disabled:opacity-35"
+            aria-label={t("Proyecto anterior")}
+            className="flex size-10 items-center justify-center rounded-full bg-[#e8e8ed] text-ink transition-colors hover:bg-[#dcdce1] dark:bg-white/10 dark:hover:bg-white/20 disabled:opacity-35"
           >
             <ChevronLeft className="size-5" strokeWidth={2.2} />
           </button>
@@ -228,9 +230,9 @@ function Carrusel({ children }: { children: ReactNode[] }) {
                 key={i}
                 type="button"
                 onClick={() => ir(i)}
-                aria-label={`Ir al proyecto ${i + 1}`}
+                aria-label={`${t("Ir al proyecto")} ${i + 1}`}
                 aria-current={i === actual}
-                className={`h-2 rounded-full transition-all duration-300 ${i === actual ? "w-6 bg-ink" : "w-2 bg-[#c7c7cc] hover:bg-ink-3"}`}
+                className={`h-2 rounded-full transition-all duration-300 ${i === actual ? "w-6 bg-ink" : "w-2 bg-[#c7c7cc] hover:bg-ink-3 dark:bg-white/25"}`}
               />
             ))}
           </div>
@@ -238,8 +240,8 @@ function Carrusel({ children }: { children: ReactNode[] }) {
             type="button"
             onClick={() => ir(Math.min(total - 1, actual + 1))}
             disabled={actual === total - 1}
-            aria-label="Proyecto siguiente"
-            className="flex size-10 items-center justify-center rounded-full bg-[#e8e8ed] text-ink transition-colors hover:bg-[#dcdce1] disabled:opacity-35"
+            aria-label={t("Proyecto siguiente")}
+            className="flex size-10 items-center justify-center rounded-full bg-[#e8e8ed] text-ink transition-colors hover:bg-[#dcdce1] dark:bg-white/10 dark:hover:bg-white/20 disabled:opacity-35"
           >
             <ChevronRight className="size-5" strokeWidth={2.2} />
           </button>
@@ -277,27 +279,29 @@ const elkFigures = [
 ];
 
 function ElkFigures() {
+  const { t } = useI18n();
   return (
     <div className="mt-8 border-t border-line pt-8">
-      <p className="text-[17px] font-semibold">Cómo funciona</p>
+      <p className="text-[17px] font-semibold">{t("Cómo funciona")}</p>
       <div className="mt-5 space-y-7">
         {elkFigures.map((f) => (
           <figure key={f.caption}>
             {f.screen}
-            <figcaption className="mt-3 text-[15px] leading-[1.4] text-ink-2">{f.caption}</figcaption>
+            <figcaption className="mt-3 text-[15px] leading-[1.4] text-ink-2">{t(f.caption)}</figcaption>
           </figure>
         ))}
       </div>
-      <p className="mt-6 text-[13px] text-ink-3">Ilustraciones propias; no muestran datos reales.</p>
+      <p className="mt-6 text-[13px] text-ink-3">{t("Ilustraciones propias; no muestran datos reales.")}</p>
     </div>
   );
 }
 
 function GameCover({ game: g, className }: { game: Game; className: string }) {
+  const { t } = useI18n();
   return (
     // Plain <img>: small thumbnails served by itch.io's own CDN.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={g.cover} alt={`Portada de ${g.title}`} width={315} height={250} loading="lazy" className={className} />
+    <img src={g.cover} alt={`${t("Portada de")} ${g.title}`} width={315} height={250} loading="lazy" className={className} />
   );
 }
 
@@ -315,10 +319,11 @@ function Tile({
   compact?: boolean;
   children: ReactNode;
 }) {
+  const { t } = useI18n();
   return (
     <article
       className={`relative isolate flex h-full flex-col overflow-hidden rounded-[28px] text-center ${
-        dark ? "bg-night text-white" : "bg-paper"
+        dark ? "bg-night text-white" : "bg-card"
       } ${compact ? "pb-8 pt-10" : "pb-0 pt-9 md:pt-10"}`}
     >
       {/* Si sobra alto, el hueco se reparte arriba y abajo del texto en vez de quedar todo encima del dibujo. */}
@@ -354,7 +359,7 @@ function Tile({
               dark ? "text-[#2997ff]" : "text-link"
             }`}
           >
-            Más información
+            {t("Más información")}
             <ChevronRight className="size-4 translate-y-px" strokeWidth={2.2} />
           </button>
           {p.url && (
@@ -364,7 +369,7 @@ function Tile({
               rel="noreferrer"
               className="inline-flex items-center gap-0.5 text-[17px] text-link hover:underline"
             >
-              Ver la web
+              {t("Ver la web")}
               <ArrowUpRight className="size-4" strokeWidth={2.2} />
             </a>
           )}
@@ -375,7 +380,7 @@ function Tile({
               rel="noreferrer"
               className="inline-flex items-center gap-0.5 text-[17px] text-link hover:underline"
             >
-              Ver el código
+              {t("Ver el código")}
               <ArrowUpRight className="size-4" strokeWidth={2.2} />
             </a>
           )}
@@ -392,13 +397,13 @@ function Tile({
         )}
         {/* Sin cifras, enseña con qué está hecho, para que todas las tarjetas lleven la misma información. */}
         {!p.stats && !compact && (
-          <ul className="mx-auto mt-6 flex max-w-[600px] flex-wrap justify-center gap-2" aria-label="Tecnologías">
-            {p.stack.map((t) => (
+          <ul className="mx-auto mt-6 flex max-w-[600px] flex-wrap justify-center gap-2" aria-label={t("Tecnologías")}>
+            {p.stack.map((tech) => (
               <li
-                key={t}
-                className={`rounded-full px-3 py-1 text-[13px] font-medium ${dark ? "bg-white/10 text-[#d2d2d7]" : "bg-[#f0f0f3] text-ink-2"}`}
+                key={tech}
+                className={`rounded-full px-3 py-1 text-[13px] font-medium ${dark ? "bg-white/10 text-[#d2d2d7]" : "bg-[#f0f0f3] text-ink-2 dark:bg-white/10"}`}
               >
-                {t}
+                {tech}
               </li>
             ))}
           </ul>
@@ -411,6 +416,7 @@ function Tile({
 }
 
 function Modal({ project: p, onClose }: { project: Project; onClose: () => void }) {
+  const { t } = useI18n();
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -444,20 +450,20 @@ function Modal({ project: p, onClose }: { project: Project; onClose: () => void 
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 60 }}
         transition={{ duration: 0.45, ease }}
-        className="relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-paper px-6 pb-12 pt-16 md:max-w-[720px] md:rounded-[28px] md:px-14 md:pb-14"
+        className="relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-card px-6 pb-12 pt-16 md:max-w-[720px] md:rounded-[28px] md:px-14 md:pb-14"
       >
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          aria-label="Cerrar"
-          className="absolute right-4 top-4 flex size-9 items-center justify-center rounded-full bg-[#e8e8ed] text-ink-2 transition-colors hover:bg-[#dcdce1] hover:text-ink"
+          aria-label={t("Cerrar")}
+          className="absolute right-4 top-4 flex size-9 items-center justify-center rounded-full bg-[#e8e8ed] text-ink-2 transition-colors hover:bg-[#dcdce1] dark:bg-white/10 dark:hover:bg-white/20 hover:text-ink"
         >
           <X className="size-4" strokeWidth={2.6} />
         </button>
 
         <p className="text-[14px] font-semibold text-ink-2">
-          {p.badge && <span className="text-[#d23a27]">{p.badge} · </span>}
+          {p.badge && <span className="text-[#d23a27] dark:text-[#ff6b55]">{p.badge} · </span>}
           {p.kind} · {p.year}
         </p>
         <h3
@@ -476,7 +482,7 @@ function Modal({ project: p, onClose }: { project: Project; onClose: () => void 
                 rel="noreferrer"
                 className="inline-flex items-center gap-0.5 text-[17px] text-link hover:underline"
               >
-                Ver la web
+                {t("Ver la web")}
                 <ArrowUpRight className="size-4" strokeWidth={2.2} />
               </a>
             )}
@@ -487,7 +493,7 @@ function Modal({ project: p, onClose }: { project: Project; onClose: () => void 
                 rel="noreferrer"
                 className="inline-flex items-center gap-0.5 text-[17px] text-link hover:underline"
               >
-                Ver el código
+                {t("Ver el código")}
                 <ArrowUpRight className="size-4" strokeWidth={2.2} />
               </a>
             )}
@@ -495,7 +501,7 @@ function Modal({ project: p, onClose }: { project: Project; onClose: () => void 
         )}
 
         <div className="mt-10 border-t border-line pt-8">
-          <p className="text-[17px] font-semibold">Qué hice</p>
+          <p className="text-[17px] font-semibold">{t("Qué hice")}</p>
           <ul className="mt-4 space-y-3">
             {p.details.map((d) => (
               <li key={d} className="flex gap-3 text-[17px] leading-[1.45] text-ink-2">
@@ -510,19 +516,19 @@ function Modal({ project: p, onClose }: { project: Project; onClose: () => void 
 
         {p.icon === "building" && (
           <div className="mt-8 border-t border-line pt-8">
-            <p className="text-[17px] font-semibold">Cómo es</p>
+            <p className="text-[17px] font-semibold">{t("Cómo es")}</p>
             <div className="relative mt-5 pb-[8%]">
               <Screen>
                 <ErpScreen />
               </Screen>
             </div>
-            <p className="mt-6 text-[13px] text-ink-3">Ilustración propia; no muestra datos reales de la empresa.</p>
+            <p className="mt-6 text-[13px] text-ink-3">{t("Ilustración propia; no muestra datos reales de la empresa.")}</p>
           </div>
         )}
 
         {p.games && (
           <div className="mt-8 border-t border-line pt-8">
-            <p className="text-[17px] font-semibold">Algunos juegos</p>
+            <p className="text-[17px] font-semibold">{t("Algunos juegos")}</p>
             <ul className="mt-4 space-y-5">
               {p.games.map((g) => (
                 <li key={g.title}>
@@ -546,7 +552,7 @@ function Modal({ project: p, onClose }: { project: Project; onClose: () => void 
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-0.5 text-[17px] text-link hover:underline"
             >
-              Ver todos en itch.io
+              {t("Ver todos en itch.io")}
               <ArrowUpRight className="size-4" />
             </a>
           </div>
@@ -554,11 +560,11 @@ function Modal({ project: p, onClose }: { project: Project; onClose: () => void 
 
         <div className="mt-8 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
           <div>
-            <p className="text-[17px] font-semibold">Tecnologías</p>
+            <p className="text-[17px] font-semibold">{t("Tecnologías")}</p>
             <p className="mt-2 text-[17px] leading-[1.45] text-ink-2">{p.stack.join(", ")}</p>
           </div>
           <div>
-            <p className="text-[17px] font-semibold">Dónde</p>
+            <p className="text-[17px] font-semibold">{t("Dónde")}</p>
             <p className="mt-2 text-[17px] leading-[1.45] text-ink-2">{p.context}</p>
           </div>
         </div>

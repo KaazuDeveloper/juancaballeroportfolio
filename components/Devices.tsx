@@ -4,6 +4,7 @@ import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from "rea
 import { motion, type MotionStyle } from "framer-motion";
 import { ChartColumn, Check, ChevronRight, FileText, Filter, MousePointer2, Search } from "lucide-react";
 import { TESTS } from "@/lib/demo";
+import { useI18n } from "@/lib/i18n";
 import { Playfair_Display } from "next/font/google";
 
 const serif = Playfair_Display({ subsets: ["latin"], weight: "400", display: "swap" });
@@ -67,10 +68,11 @@ export function Phone({ children }: { children: ReactNode }) {
 const bars = [38, 52, 45, 70, 62, 88, 74, 96, 80, 66, 92, 84];
 
 export function DashboardScreen() {
+  const { t } = useI18n();
   return (
     <div className="flex h-full flex-col bg-[#0f1117] p-5 font-sans text-white">
       <div className="flex items-center justify-between text-[13px]">
-        <span className="font-semibold">Monitorización · Últimas 24 h</span>
+        <span className="font-semibold">{t("Monitorización · Últimas 24 h")}</span>
         <span className="rounded bg-white/10 px-2 py-1 text-white/70">Kibana</span>
       </div>
       <div className="mt-4 grid grid-cols-3 gap-3">
@@ -80,8 +82,8 @@ export function DashboardScreen() {
           ["Latencia", "84 ms"],
         ].map(([k, v]) => (
           <div key={k} className="rounded-lg bg-white/5 p-3">
-            <p className="text-[12px] text-white/50">{k}</p>
-            <p className="mt-1 text-[22px] font-semibold tabular-nums">{v}</p>
+            <p className="text-[12px] text-white/50">{t(k)}</p>
+            <p className="mt-1 text-[22px] font-semibold tabular-nums">{t(v)}</p>
           </div>
         ))}
       </div>
@@ -113,11 +115,12 @@ const logLines = [
 
 /* Original illustration of the ELK data flow. Use at 720×450, or 720×300 with `compact`. */
 export function ElkPipelineScreen({ compact }: { compact?: boolean }) {
+  const { t } = useI18n();
   return (
     <div className={`flex h-full flex-col bg-[#0f1117] font-sans text-white ${compact ? "p-6" : "p-8"}`}>
       <div className="flex items-center justify-between text-[17px]">
-        <span className="font-semibold">Flujo de datos</span>
-        <span className="rounded-md bg-white/10 px-2.5 py-1 text-[14px] text-white/70">Stack ELK</span>
+        <span className="font-semibold">{t("Flujo de datos")}</span>
+        <span className="rounded-md bg-white/10 px-2.5 py-1 text-[14px] text-white/70">{t("Stack ELK")}</span>
       </div>
       <div className={`flex items-center ${compact ? "mt-5" : "mt-7"}`}>
         {elkSteps.map(({ Icon, name, note, color }, i) => (
@@ -130,7 +133,7 @@ export function ElkPipelineScreen({ compact }: { compact?: boolean }) {
                 <Icon className="size-7" strokeWidth={1.8} />
               </span>
               <p className="mt-3 text-[18px] font-semibold tracking-[-0.01em]">{name}</p>
-              <p className="mt-1 text-[13px] leading-[1.25] text-white/55">{note}</p>
+              <p className="mt-1 text-[13px] leading-[1.25] text-white/55">{t(note)}</p>
             </div>
             {i < elkSteps.length - 1 && (
               <div className="flex flex-1 items-center justify-center text-white/35">
@@ -146,7 +149,7 @@ export function ElkPipelineScreen({ compact }: { compact?: boolean }) {
             <p key={time} className="flex gap-4">
               <span className="text-white/40">{time}</span>
               <span className={`w-[52px] font-semibold ${tone}`}>{level}</span>
-              <span className="text-white/75">{msg}</span>
+              <span className="text-white/75">{t(msg)}</span>
             </p>
           ))}
         </div>
@@ -157,6 +160,7 @@ export function ElkPipelineScreen({ compact }: { compact?: boolean }) {
 
 /* Original illustration of a Selenium run: a browser driven by the tests. Use at 720×450. */
 export function SeleniumScreen() {
+  const { t } = useI18n();
   const shown = TESTS.slice(0, 6);
   return (
     <div className="flex h-full flex-col bg-white font-sans text-[#1d1d1f]">
@@ -165,18 +169,18 @@ export function SeleniumScreen() {
           <span key={c} className="size-3 rounded-full" style={{ background: c }} />
         ))}
         <span className="ml-3 flex-1 rounded-md bg-white px-3 py-1 text-center text-[14px] text-[#6e6e73] ring-1 ring-black/5">
-          Navegador controlado por Selenium
+          {t("Navegador controlado por Selenium")}
         </span>
       </div>
       <div className="flex min-h-0 flex-1">
         <div className="relative w-[320px] shrink-0 p-6">
-          <p className="text-[22px] font-semibold tracking-[-0.02em]">Nuevo pedido</p>
-          <p className="mt-4 text-[13px] text-[#6e6e73]">Cliente</p>
-          <div className="mt-1 rounded-lg px-3 py-2 text-[16px] ring-1 ring-black/15">Cliente 1</div>
-          <p className="mt-3 text-[13px] text-[#6e6e73]">Producto</p>
-          <div className="mt-1 rounded-lg px-3 py-2 text-[16px] ring-2 ring-[#0071e3]">Producto A</div>
+          <p className="text-[22px] font-semibold tracking-[-0.02em]">{t("Nuevo pedido")}</p>
+          <p className="mt-4 text-[13px] text-[#6e6e73]">{t("Cliente")}</p>
+          <div className="mt-1 rounded-lg px-3 py-2 text-[16px] ring-1 ring-black/15">{t("Cliente")} 1</div>
+          <p className="mt-3 text-[13px] text-[#6e6e73]">{t("Producto")}</p>
+          <div className="mt-1 rounded-lg px-3 py-2 text-[16px] ring-2 ring-[#0071e3]">{t("Producto")} A</div>
           <div className="mt-5 inline-flex rounded-full bg-[#0071e3] px-6 py-2 text-[16px] font-medium text-white">
-            Guardar
+            {t("Guardar")}
           </div>
           <MousePointer2
             className="absolute left-[100px] top-[262px] size-8 fill-[#1d1d1f] text-white"
@@ -184,10 +188,10 @@ export function SeleniumScreen() {
           />
         </div>
         <div className="flex min-w-0 flex-1 flex-col border-l border-black/10 bg-[#fafafa] p-5">
-          <p className="text-[17px] font-semibold">Pruebas</p>
+          <p className="text-[17px] font-semibold">{t("Pruebas")}</p>
           <ul className="mt-3 space-y-[9px] text-[15px]">
-            {shown.map((t, i) => (
-              <li key={t} className="flex items-center gap-2.5">
+            {shown.map((test, i) => (
+              <li key={test} className="flex items-center gap-2.5">
                 {i < shown.length - 1 ? (
                   <span className="flex size-[20px] shrink-0 items-center justify-center rounded-full bg-[#34c759] text-white">
                     <Check className="size-3.5" strokeWidth={3.2} />
@@ -195,11 +199,11 @@ export function SeleniumScreen() {
                 ) : (
                   <span className="size-[20px] shrink-0 rounded-full border-[3px] border-[#0071e3] border-t-transparent" />
                 )}
-                <span className="truncate">{t}</span>
+                <span className="truncate">{t(test)}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-auto text-[14px] text-[#6e6e73]">5 correctas · 1 en curso</p>
+          <p className="mt-auto text-[14px] text-[#6e6e73]">{t("5 correctas · 1 en curso")}</p>
         </div>
       </div>
     </div>
@@ -269,14 +273,16 @@ export function TiendaMovilScreen() {
 }
 
 const invoices = [
-  ["F-0412", "Cliente 1", "1.240,00"],
-  ["F-0413", "Cliente 2", "312,50"],
-  ["F-0414", "Cliente 3", "2.085,90"],
-  ["F-0415", "Cliente 4", "4.410,00"],
-  ["F-0416", "Cliente 5", "198,30"],
-];
+  ["F-0412", 1, 1240],
+  ["F-0413", 2, 312.5],
+  ["F-0414", 3, 2085.9],
+  ["F-0415", 4, 4410],
+  ["F-0416", 5, 198.3],
+] as const;
 
 export function ErpScreen() {
+  const { lang, t } = useI18n();
+  const amount = new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-GB", { minimumFractionDigits: 2, useGrouping: "always" });
   return (
     <div className="flex h-full bg-white font-sans text-[#1d1d1f]">
       <div className="w-[170px] bg-[#f5f5f7] p-4 text-[13px]">
@@ -286,23 +292,23 @@ export function ErpScreen() {
             key={s}
             className={`rounded-md px-2.5 py-1.5 ${i === 1 ? "bg-[#0071e3] text-white" : "text-[#3a3a3c]"}`}
           >
-            {s}
+            {t(s)}
           </p>
         ))}
       </div>
       <div className="flex-1 p-5">
-        <p className="text-[20px] font-semibold">Facturas</p>
+        <p className="text-[20px] font-semibold">{t("Facturas")}</p>
         <div className="mt-3 overflow-hidden rounded-lg border border-[#e5e5ea] text-[13px]">
           <div className="grid grid-cols-[1fr_1.6fr_1fr] bg-[#f5f5f7] px-3 py-2 font-medium text-[#6e6e73]">
-            <span>Nº</span>
-            <span>Cliente</span>
-            <span className="text-right">Importe</span>
+            <span>{t("Nº")}</span>
+            <span>{t("Cliente")}</span>
+            <span className="text-right">{t("Importe")}</span>
           </div>
           {invoices.map(([n, c, a]) => (
             <div key={n} className="grid grid-cols-[1fr_1.6fr_1fr] border-t border-[#e5e5ea] px-3 py-2.5">
               <span className="tabular-nums text-[#6e6e73]">{n}</span>
-              <span>{c}</span>
-              <span className="text-right tabular-nums">{a} €</span>
+              <span>{t("Cliente")} {c}</span>
+              <span className="text-right tabular-nums">{amount.format(a)} €</span>
             </div>
           ))}
         </div>

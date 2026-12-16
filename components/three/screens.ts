@@ -1,10 +1,14 @@
 import { CHAT, CODE, CODE_FILES, DEPLOY_STEPS, TESTS } from "@/lib/demo";
+import { translate } from "@/lib/i18n";
+
+/* Estas pantallas se dibujan en un canvas, fuera de React: el idioma se toma de la página. */
+const t = (text: string) => translate(document.documentElement.lang === "en" ? "en" : "es", text);
 
 const SANS = '-apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif';
 const MONO = 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace';
 
-export const CODE_CHARS = CODE.reduce((n, line) => n + line.reduce((m, [t]) => m + t.length, 0), 0);
-export const PRETYPED_CHARS = CODE.slice(0, 4).reduce((n, line) => n + line.reduce((m, [t]) => m + t.length, 0), 0);
+export const CODE_CHARS = CODE.reduce((n, line) => n + line.reduce((m, [s]) => m + s.length, 0), 0);
+export const PRETYPED_CHARS = CODE.slice(0, 4).reduce((n, line) => n + line.reduce((m, [s]) => m + s.length, 0), 0);
 
 function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string) {
   ctx.beginPath();
@@ -81,7 +85,7 @@ export function drawCode(ctx: CanvasRenderingContext2D, chars: number) {
   ctx.fillRect(0, H - 38, W, 38);
   ctx.font = `500 17px ${SANS}`;
   ctx.fillStyle = "#ffffff";
-  ctx.fillText(done ? "✓  Compilación correcta · 0 errores" : "●  Escribiendo…", 18, H - 13);
+  ctx.fillText(t(done ? "✓  Compilación correcta · 0 errores" : "●  Escribiendo…"), 18, H - 13);
   ctx.textAlign = "right";
   ctx.fillText("C# · .NET · MySQL", W - 18, H - 13);
   ctx.textAlign = "left";
@@ -145,7 +149,7 @@ export function drawChat(ctx: CanvasRenderingContext2D, count: number) {
   ctx.fillText("CL", W / 2, 214);
   ctx.font = `500 26px ${SANS}`;
   ctx.fillStyle = "#1d1d1f";
-  ctx.fillText("Cliente", W / 2, 300);
+  ctx.fillText(t("Cliente"), W / 2, 300);
   ctx.textAlign = "left";
   ctx.fillStyle = "#e5e5ea";
   ctx.fillRect(0, 329, W, 2);
@@ -156,7 +160,7 @@ export function drawChat(ctx: CanvasRenderingContext2D, count: number) {
   const maxW = 520;
   let y = 372;
   CHAT.slice(0, count).forEach((m) => {
-    const lines = wrap(ctx, m.text, maxW);
+    const lines = wrap(ctx, t(m.text), maxW);
     const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 48;
     const h = lines.length * lineH + 30;
     const mine = m.from === "me";
@@ -176,7 +180,7 @@ export function drawChat(ctx: CanvasRenderingContext2D, count: number) {
   ctx.stroke();
   ctx.font = `30px ${SANS}`;
   ctx.fillStyle = "#b0b0b5";
-  ctx.fillText("Mensaje", 70, H - 101);
+  ctx.fillText(t("Mensaje"), 70, H - 101);
 }
 
 /* 1280×800 automated test run; `done` = how many TESTS have passed. */
@@ -187,10 +191,10 @@ export function drawTests(ctx: CanvasRenderingContext2D, done: number) {
   ctx.fillRect(0, 0, W, H);
   ctx.font = `600 34px ${SANS}`;
   ctx.fillStyle = "#1d1d1f";
-  ctx.fillText("Pruebas automatizadas", 64, 92);
+  ctx.fillText(t("Pruebas automatizadas"), 64, 92);
   ctx.font = `20px ${SANS}`;
   ctx.fillStyle = "#6e6e73";
-  ctx.fillText("Selenium · .NET · entorno de pruebas", 64, 128);
+  ctx.fillText(t("Selenium · .NET · entorno de pruebas"), 64, 128);
 
   rr(ctx, 48, 160, W - 96, TESTS.length * 62 + 20, 20, "#ffffff");
   TESTS.forEach((name, i) => {
@@ -205,7 +209,7 @@ export function drawTests(ctx: CanvasRenderingContext2D, done: number) {
     }
     ctx.font = `22px ${SANS}`;
     ctx.fillStyle = i <= done ? "#1d1d1f" : "#aeaeb2";
-    ctx.fillText(name, 130, y + 8);
+    ctx.fillText(t(name), 130, y + 8);
     if (i < done) {
       ctx.textAlign = "right";
       ctx.fillStyle = "#86868b";
@@ -222,7 +226,7 @@ export function drawTests(ctx: CanvasRenderingContext2D, done: number) {
   rr(ctx, 48, H - 104, W - 96, 64, 16, all ? "#34c759" : "#e8e8ed");
   ctx.font = `600 24px ${SANS}`;
   ctx.fillStyle = all ? "#ffffff" : "#1d1d1f";
-  ctx.fillText(all ? `✓  ${TESTS.length} de ${TESTS.length} pruebas superadas` : `Ejecutando… ${Math.min(done, TESTS.length)} de ${TESTS.length}`, 80, H - 63);
+  ctx.fillText(all ? `✓  ${TESTS.length} ${t("de")} ${TESTS.length} ${t("pruebas superadas")}` : `${t("Ejecutando…")} ${Math.min(done, TESTS.length)} ${t("de")} ${TESTS.length}`, 80, H - 63);
 }
 
 /* 1280×800 release screen; `pct` 0–1 is the deployment progress. */
@@ -238,14 +242,14 @@ export function drawDeploy(ctx: CanvasRenderingContext2D, pct: number) {
     check(ctx, W / 2, 250, 70, "#34c759");
     ctx.font = `600 52px ${SANS}`;
     ctx.fillStyle = "#1d1d1f";
-    ctx.fillText("Publicado", W / 2, 400);
+    ctx.fillText(t("Publicado"), W / 2, 400);
     ctx.font = `26px ${SANS}`;
     ctx.fillStyle = "#6e6e73";
-    ctx.fillText("Versión 1.0 · en producción", W / 2, 448);
+    ctx.fillText(t("Versión 1.0 · en producción"), W / 2, 448);
   } else {
     ctx.font = `600 40px ${SANS}`;
     ctx.fillStyle = "#1d1d1f";
-    ctx.fillText("Publicando la versión 1.0", W / 2, 200);
+    ctx.fillText(t("Publicando la versión 1.0"), W / 2, 200);
     rr(ctx, 240, 250, W - 480, 16, 8, "#e8e8ed");
     rr(ctx, 240, 250, Math.max(16, (W - 480) * pct), 16, 8, "#0071e3");
     ctx.font = `22px ${SANS}`;
@@ -268,6 +272,6 @@ export function drawDeploy(ctx: CanvasRenderingContext2D, pct: number) {
     }
     ctx.font = `22px ${SANS}`;
     ctx.fillStyle = ok ? "#1d1d1f" : "#aeaeb2";
-    ctx.fillText(step, x + 30, y + 8);
+    ctx.fillText(t(step), x + 30, y + 8);
   });
 }

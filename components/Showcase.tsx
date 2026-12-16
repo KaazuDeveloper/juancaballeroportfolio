@@ -13,6 +13,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { Laptop, Phone, TiendaMovilScreen, TiendaScreen } from "./Devices";
+import { useI18n } from "@/lib/i18n";
 import { ease } from "./ui";
 
 const Studio = dynamic(() => import("./three/Studio"), { ssr: false });
@@ -50,6 +51,7 @@ function Fallback() {
 }
 
 export function Showcase() {
+  const { t } = useI18n();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const inView = useInView(ref, { margin: "200px 0px" });
@@ -72,7 +74,7 @@ export function Showcase() {
     <section
       ref={ref}
       id="showcase"
-      aria-label="Cómo trabajo: escuchar, programar, probar y entregar"
+      aria-label={t("Cómo trabajo: escuchar, programar, probar y entregar")}
       className={`relative bg-mist ${reduce ? "h-svh" : "h-[650vh]"}`}
     >
       {/* Captions get their own band; the 3D canvas lives below it and never overlaps the text. */}
@@ -89,9 +91,9 @@ export function Showcase() {
                 className="absolute inset-x-0 top-0 px-5 text-center"
               >
                 <h2 className="text-balance font-display text-[clamp(1.75rem,4.4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
-                  {c.title}
+                  {t(c.title)}
                 </h2>
-                <p className="mx-auto mt-2 max-w-[640px] text-[17px] text-ink-2 md:text-[21px]">{c.body}</p>
+                <p className="mx-auto mt-2 max-w-[640px] text-[17px] text-ink-2 md:text-[21px]">{t(c.body)}</p>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -102,7 +104,7 @@ export function Showcase() {
         </div>
 
         <p className="shrink-0 py-3 text-center text-[12px] text-ink-3">
-          Escena ilustrativa.
+          {t("Escena ilustrativa.")}
         </p>
       </div>
     </section>

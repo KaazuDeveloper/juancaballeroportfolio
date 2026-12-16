@@ -6,6 +6,8 @@ import { ContactShadows, Environment, Lightformer, RoundedBox } from "@react-thr
 import * as THREE from "three";
 import type { MotionValue } from "framer-motion";
 import { CHAT, TESTS } from "@/lib/demo";
+import { useI18n } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 import { IPhone } from "./IPhone";
 import { CODE_CHARS, PRETYPED_CHARS, drawChat, drawCode, drawDeploy, drawTests } from "./screens";
 
@@ -297,6 +299,8 @@ export default function Studio({
   active: boolean;
   fallback: ReactNode;
 }) {
+  const { t } = useI18n();
+  const dark = useTheme() === "dark";
   const [ready, setReady] = useState(false);
   return (
     <div className={`h-full w-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
@@ -310,9 +314,9 @@ export default function Studio({
           requestAnimationFrame(() => setReady(true));
         }}
         fallback={fallback}
-        aria-label="Un iPhone con la conversación con un cliente y un monitor donde se programa, se prueba y se publica el proyecto"
+        aria-label={t("Un iPhone con la conversación con un cliente y un monitor donde se programa, se prueba y se publica el proyecto")}
       >
-        <color attach="background" args={["#f5f5f7"]} />
+        <color attach="background" args={[dark ? "#111113" : "#f5f5f7"]} /> {/* igual que --mist */}
         <CameraRig progress={progress} />
         <hemisphereLight args={["#ffffff", "#e6e6ea", 0.9]} />
         <directionalLight position={[2, 3, 3]} intensity={1.6} />

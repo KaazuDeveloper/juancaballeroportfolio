@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { timeline, type TimelineKind } from "@/lib/content";
+import { useI18n } from "@/lib/i18n";
 import { Reveal, ease } from "./ui";
 
 const START = 2022;
@@ -20,12 +21,13 @@ const pos = (ym: string) => {
 };
 
 function Legend() {
+  const { t } = useI18n();
   return (
     <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-ink-2">
       {Object.values(kinds).map((k) => (
         <span key={k.label} className="inline-flex items-center gap-2">
           <span className="size-2.5 rounded-full" style={{ background: k.color }} />
-          {k.label}
+          {t(k.label)}
         </span>
       ))}
     </div>
@@ -33,6 +35,7 @@ function Legend() {
 }
 
 function Gantt() {
+  const { tr } = useI18n();
   return (
     <div className="mt-8">
       <div className="grid grid-cols-[280px_1fr] gap-x-8">
@@ -47,7 +50,7 @@ function Gantt() {
       </div>
 
       <ul>
-        {timeline.map((t, i) => {
+        {tr(timeline).map((t, i) => {
           const left = pos(t.from);
           const right = t.to ? pos(t.to) : 100;
           const color = kinds[t.kind].color;
@@ -77,7 +80,7 @@ function Gantt() {
                       : `linear-gradient(90deg, ${color} 60%, color-mix(in srgb, ${color} 15%, transparent))`,
                   }}
                 >
-                  <span className="truncate">{right - left > 23 ? `${t.period} · ${t.place}` : ""}</span>
+                  <span className="truncate">{right - left > 30 ? `${t.period} · ${t.place}` : right - left > 23 ? t.period : ""}</span>
                 </motion.div>
                 {right - left <= 23 && (
                   <span
@@ -97,9 +100,10 @@ function Gantt() {
 }
 
 function Vertical() {
+  const { tr } = useI18n();
   return (
     <ol className="relative mt-8 border-l-2 border-line pl-6">
-      {timeline.map((t) => {
+      {tr(timeline).map((t) => {
         const color = kinds[t.kind].color;
         return (
           <li key={t.org} className="relative pb-9 last:pb-0">
@@ -107,7 +111,7 @@ function Vertical() {
               className="absolute -left-[33px] top-1 size-4 rounded-full border-[3px] border-paper"
               style={{ background: color }}
             />
-            <p className="text-[14px] font-semibold tabular-nums" style={{ color }}>
+            <p className="text-[14px] font-semibold tabular-nums dark:brightness-150" style={{ color }}>
               {t.period}
             </p>
             <p className="mt-1 text-[19px] font-semibold leading-tight">{t.org}</p>
@@ -123,10 +127,11 @@ function Vertical() {
 }
 
 export function Timeline() {
+  const { t } = useI18n();
   return (
     <Reveal>
       <div className="flex flex-col gap-4 border-b border-line pb-4 md:flex-row md:items-end md:justify-between">
-        <h3 className="font-display text-[28px] font-semibold tracking-[-0.02em]">Trayectoria</h3>
+        <h3 className="font-display text-[28px] font-semibold tracking-[-0.02em]">{t("Trayectoria")}</h3>
         <Legend />
       </div>
       <div className="hidden lg:block">

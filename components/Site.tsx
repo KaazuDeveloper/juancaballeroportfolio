@@ -7,20 +7,23 @@ import { Nav } from "@/components/Nav";
 import { Process } from "@/components/Process";
 import { Projects } from "@/components/Projects";
 import { Showcase } from "@/components/Showcase";
+import { LangProvider, type Lang } from "@/lib/i18n";
 
-export default function Home() {
+export function Site({ lang }: { lang: Lang }) {
   return (
-    <MotionProvider>
-      <Nav />
-      <main>
-        <Hero />
-        <Showcase />
-        <Highlights />
-        <Projects />
-        <Process />
-        <About />
-        <Contact />
-      </main>
-    </MotionProvider>
+    <LangProvider lang={lang}>
+      <MotionProvider>
+        <Nav />
+        <main>
+          <Hero />
+          <Showcase />
+          <Highlights />
+          <Projects />
+          <Process />
+          <About />
+          <Contact />
+        </main>
+      </MotionProvider>
+    </LangProvider>
   );
 }

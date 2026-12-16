@@ -1,4 +1,7 @@
+"use client";
+
 import { Code2, LifeBuoy, MessagesSquare, ShieldCheck, type LucideIcon } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./ui";
 
 const steps: { Icon: LucideIcon; color: string; title: string; body: string }[] = [
@@ -29,15 +32,16 @@ const steps: { Icon: LucideIcon; color: string; title: string; body: string }[] 
 ];
 
 export function Process() {
+  const { t } = useI18n();
   return (
     <section className="bg-paper px-5 py-24 md:py-36">
       <div className="mx-auto max-w-[1080px]">
         <Reveal className="text-center">
           <h2 className="font-display text-[clamp(2.5rem,6vw,4rem)] font-semibold tracking-[-0.035em]">
-            Cómo trabajo.
+            {t("Cómo trabajo.")}
           </h2>
           <p className="mx-auto mt-3 max-w-[560px] text-pretty text-[19px] leading-[1.45] text-ink-2 md:text-[21px]">
-            De la primera conversación al soporte del día a día.
+            {t("De la primera conversación al soporte del día a día.")}
           </p>
         </Reveal>
 
@@ -50,9 +54,9 @@ export function Process() {
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-1 text-[21px] font-semibold leading-[1.2] tracking-[-0.02em]">
-                  {title}
+                  {t(title)}
                 </h3>
-                <p className="mt-2 text-pretty text-[17px] leading-[1.45] text-ink-2">{body}</p>
+                <p className="mt-2 text-pretty text-[17px] leading-[1.45] text-ink-2">{t(body)}</p>
               </Reveal>
             </li>
           ))}
