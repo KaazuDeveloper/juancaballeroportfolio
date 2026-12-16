@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { timeline, type TimelineKind } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
-import { Reveal, ease } from "./ui";
+import { ease } from "./ui";
 
 const START = 2022;
 const END = 2027;
@@ -11,7 +11,7 @@ const years = Array.from({ length: END - START }, (_, i) => START + i);
 
 const kinds: Record<TimelineKind, { label: string; color: string }> = {
   trabajo: { label: "Trabajo", color: "#0071e3" },
-  formacion: { label: "Formación", color: "#1d9a4a" },
+  formacion: { label: "Formación", color: "#178040" },
   juegos: { label: "Game jams", color: "#8e44ec" },
 };
 
@@ -129,7 +129,7 @@ function Vertical() {
 export function Timeline() {
   const { t } = useI18n();
   return (
-    <Reveal>
+    <div>
       <div className="flex flex-col gap-4 border-b border-line pb-4 md:flex-row md:items-end md:justify-between">
         <h3 className="font-display text-[28px] font-semibold tracking-[-0.02em]">{t("Trayectoria")}</h3>
         <Legend />
@@ -140,6 +140,6 @@ export function Timeline() {
       <div className="lg:hidden">
         <Vertical />
       </div>
-    </Reveal>
+    </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Activity, ArrowUpRight, Building2, Camera, Check, ChevronLeft, ChevronRight, Dices, Gamepad2, ShoppingBag, Smartphone, Store, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { profile, projects as allProjects, type Game, type Project } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
 import {
@@ -20,29 +20,7 @@ import {
   TrasLaPantallaMovilScreen,
   TrasLaPantallaScreen,
 } from "./Devices";
-import { Reveal, ease } from "./ui";
-
-/* Iconos y colores de las tarjetas pequeñas. */
-const ICONOS: Record<Project["icon"], typeof Store> = {
-  phone: Smartphone,
-  store: Store,
-  shop: ShoppingBag,
-  building: Building2,
-  activity: Activity,
-  gamepad: Gamepad2,
-  camera: Camera,
-  dice: Dices,
-};
-const TINTES: Record<Project["tint"], string> = {
-  blue: "bg-[#0071e3]/10 text-[#0071e3]",
-  green: "bg-[#1d9b5a]/10 text-[#1d9b5a]",
-  orange: "bg-[#e8710a]/10 text-[#e8710a]",
-  red: "bg-[#d23a27]/10 text-[#d23a27]",
-  purple: "bg-[#8e44d6]/10 text-[#8e44d6]",
-  pink: "bg-[#d6336c]/10 text-[#d6336c]",
-  indigo: "bg-[#4f46e5]/10 text-[#4f46e5]",
-  teal: "bg-[#0f9b9b]/10 text-[#0f9b9b]",
-};
+import { ease } from "./ui";
 
 export function Projects() {
   const { t, tr } = useI18n();
@@ -94,14 +72,14 @@ export function Projects() {
 
   return (
     <section id="proyectos" className="scroll-mt-20 overflow-hidden bg-mist px-3 py-20 md:px-5 md:py-28">
-      <Reveal className="mx-auto max-w-[980px] px-2 text-center">
+      <div className="mx-auto max-w-[980px] px-2 text-center">
         <h2 className="font-display text-[clamp(2.5rem,6vw,4rem)] font-semibold tracking-[-0.035em]">
           {t("Proyectos.")}
         </h2>
         <p className="mx-auto mt-3 max-w-[620px] text-pretty text-[19px] leading-[1.45] text-ink-2 md:text-[21px]">
           {t("La mayoría son proyectos de empresa, así que su código no es público. Esto es lo que hacen y con qué están construidos.")}
         </p>
-      </Reveal>
+      </div>
 
       <Carrusel>
         {destacados.map((d) => (
@@ -113,38 +91,29 @@ export function Projects() {
 
       {/* El resto, en cuadrados compactos */}
       <div className="mx-auto mt-20 max-w-[1240px] md:mt-24">
-        <Reveal className="mb-6 px-2 text-center md:mb-8">
+        <div className="mb-6 px-2 text-center md:mb-8">
           <h3 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold tracking-[-0.03em]">{t("Más proyectos.")}</h3>
           <p className="mt-1.5 text-[17px] text-ink-2 md:text-[19px]">{t("Software de empresa, datos y videojuegos.")}</p>
-        </Reveal>
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-          {resto.map((p, i) => {
-            const I = ICONOS[p.icon];
-            return (
-              <Reveal key={p.title} delay={i * 0.06} className="h-full">
-                <li className="h-full">
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {resto.map((p) => (
+                <li key={p.title} className="h-full">
                   <button
                     type="button"
                     onClick={(e) => show(p, e.currentTarget)}
-                    className="group flex h-full w-full flex-col items-start rounded-[22px] bg-card p-4 text-left transition-all duration-300 sm:p-6 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] lg:aspect-square"
+                    className="group flex h-full w-full flex-col items-start rounded-[22px] bg-card p-5 text-left transition-all duration-300 sm:p-6 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)]"
                   >
-                    <span className={`flex size-11 items-center justify-center rounded-[12px] dark:brightness-150 ${TINTES[p.tint]}`}>
-                      <I className="size-[22px]" strokeWidth={1.9} />
-                    </span>
-                    <span className="mt-4 text-[12px] font-semibold leading-[1.3] text-ink-2 sm:mt-5 sm:text-[13px]">
+                    <span className="text-[13px] font-semibold leading-[1.3] text-ink-2">
                       {p.kind} · {p.year}
                     </span>
-                    <h4 className="mt-1 font-display text-[18px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[21px]">{p.title}</h4>
-                    <span className="mt-2 line-clamp-3 hidden text-[15px] leading-[1.4] text-ink-2 sm:block">{p.summary}</span>
-                    <span className="mt-auto inline-flex items-center gap-0.5 pt-3 text-[14px] text-link group-hover:underline sm:pt-4 sm:text-[15px]">
+                    <h4 className="mt-1 font-display text-[21px] font-semibold leading-[1.15] tracking-[-0.02em]">{p.title}</h4>
+                    <span className="mt-2 line-clamp-3 text-[15px] leading-[1.4] text-ink-2">{p.summary}</span>
+                    <span className="mt-auto pt-4 text-[15px] text-link group-hover:underline sm:pt-6">
                       {t("Más información")}
-                      <ChevronRight className="size-4 translate-y-px" strokeWidth={2.2} />
                     </span>
                   </button>
                 </li>
-              </Reveal>
-            );
-          })}
+          ))}
         </ul>
       </div>
 
@@ -224,7 +193,7 @@ function Carrusel({ children }: { children: ReactNode[] }) {
           >
             <ChevronLeft className="size-5" strokeWidth={2.2} />
           </button>
-          <div className="flex gap-2">
+          <div className="flex">
             {children.map((_, i) => (
               <button
                 key={i}
@@ -232,8 +201,10 @@ function Carrusel({ children }: { children: ReactNode[] }) {
                 onClick={() => ir(i)}
                 aria-label={`${t("Ir al proyecto")} ${i + 1}`}
                 aria-current={i === actual}
-                className={`h-2 rounded-full transition-all duration-300 ${i === actual ? "w-6 bg-ink" : "w-2 bg-[#c7c7cc] hover:bg-ink-3 dark:bg-white/25"}`}
-              />
+                className="group flex h-6 min-w-6 items-center justify-center"
+              >
+                <span className={`h-2 rounded-full transition-all duration-300 ${i === actual ? "w-6 bg-ink" : "w-2 bg-ink-3/60 group-hover:bg-ink-3"}`} />
+              </button>
             ))}
           </div>
           <button
@@ -320,6 +291,7 @@ function Tile({
   children: ReactNode;
 }) {
   const { t } = useI18n();
+  const enlace = dark ? "text-[#2997ff]" : "text-link";
   return (
     <article
       className={`relative isolate flex h-full flex-col overflow-hidden rounded-[28px] text-center ${
@@ -329,21 +301,18 @@ function Tile({
       {/* Si sobra alto, el hueco se reparte arriba y abajo del texto en vez de quedar todo encima del dibujo. */}
       <div className={`relative px-6 ${compact ? "" : "mt-auto"}`}>
         {p.badge && (
-          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#e0442f]/15 px-3 py-1 text-[13px] font-semibold text-[#ff6b55]">
-            <span className="size-1.5 rounded-full bg-[#ff6b55]" />
-            {p.badge}
-          </p>
+          <p className={`mb-1 text-[14px] font-semibold ${dark ? "text-[#ff6b55]" : "text-[#d23a27] dark:text-[#ff6b55]"}`}>{p.badge}</p>
         )}
         <p className={`text-[14px] font-semibold ${dark ? "text-[#a1a1a6]" : "text-ink-2"}`}>
           {p.kind} · {p.year}
         </p>
-        <h4
+        <h3
           className={`mt-1 font-display font-semibold leading-[1.1] tracking-[-0.03em] ${
             compact ? "text-[28px]" : "text-[clamp(2rem,4vw,2.875rem)]"
           }`}
         >
           {p.title}
-        </h4>
+        </h3>
         <p
           className={`mx-auto mt-2 max-w-[680px] text-pretty leading-[1.4] ${
             compact ? "text-[17px]" : "text-[17px] md:text-[19px]"
@@ -355,19 +324,16 @@ function Tile({
           <button
             type="button"
             onClick={onOpen}
-            className={`inline-flex items-center gap-0.5 text-[17px] hover:underline ${
-              dark ? "text-[#2997ff]" : "text-link"
-            }`}
+            className={`text-[17px] hover:underline ${enlace}`}
           >
             {t("Más información")}
-            <ChevronRight className="size-4 translate-y-px" strokeWidth={2.2} />
           </button>
           {p.url && (
             <a
               href={p.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-0.5 text-[17px] text-link hover:underline"
+              className={`inline-flex items-center gap-0.5 text-[17px] hover:underline ${enlace}`}
             >
               {t("Ver la web")}
               <ArrowUpRight className="size-4" strokeWidth={2.2} />
@@ -378,7 +344,7 @@ function Tile({
               href={p.repo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-0.5 text-[17px] text-link hover:underline"
+              className={`inline-flex items-center gap-0.5 text-[17px] hover:underline ${enlace}`}
             >
               {t("Ver el código")}
               <ArrowUpRight className="size-4" strokeWidth={2.2} />
@@ -397,16 +363,10 @@ function Tile({
         )}
         {/* Sin cifras, enseña con qué está hecho, para que todas las tarjetas lleven la misma información. */}
         {!p.stats && !compact && (
-          <ul className="mx-auto mt-6 flex max-w-[600px] flex-wrap justify-center gap-2" aria-label={t("Tecnologías")}>
-            {p.stack.map((tech) => (
-              <li
-                key={tech}
-                className={`rounded-full px-3 py-1 text-[13px] font-medium ${dark ? "bg-white/10 text-[#d2d2d7]" : "bg-[#f0f0f3] text-ink-2 dark:bg-white/10"}`}
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
+          <p className={`mx-auto mt-5 max-w-[600px] text-[15px] leading-[1.45] ${dark ? "text-[#a1a1a6]" : "text-ink-2"}`}>
+            <span className="sr-only">{t("Tecnologías")}: </span>
+            {p.stack.join(", ")}
+          </p>
         )}
       </div>
       {/* El dibujo siempre al pie de la tarjeta. */}

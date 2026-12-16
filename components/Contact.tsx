@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
 import { profile } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
-import { PillButton, Reveal } from "./ui";
+import { PillButton } from "./ui";
 
 export function Contact() {
   const { lang, t } = useI18n();
@@ -25,7 +25,7 @@ export function Contact() {
   return (
     <>
       <section id="contacto" className="scroll-mt-20 bg-night px-5 py-28 text-center text-white md:py-40">
-        <Reveal>
+        <div>
           <h2 className="font-display text-[clamp(3rem,8vw,5.5rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
             {t("¿Hablamos?")}
           </h2>
@@ -56,7 +56,7 @@ export function Contact() {
               <ArrowUpRight className="size-4" />
             </a>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       <footer className="bg-mist px-5 py-6 text-[12px] text-ink-2">

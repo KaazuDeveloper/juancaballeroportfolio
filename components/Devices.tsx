@@ -239,7 +239,7 @@ export function TiendaScreen() {
           </span>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/proyectos/caja/hero.png" alt="" className="h-[430px] w-[370px] object-contain" />
+        <img loading="lazy" src="/proyectos/caja/hero.webp" alt="" className="h-[430px] w-[370px] object-contain" />
       </div>
     </div>
   );
@@ -261,7 +261,7 @@ export function TiendaMovilScreen() {
           <div key={nombre}>
             <div className="flex aspect-square items-center justify-center rounded-[18px] bg-[#f5f5f7] p-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/proyectos/caja/${foto}`} alt="" className="h-full w-full object-contain mix-blend-multiply" />
+              <img loading="lazy" src={`/proyectos/caja/${foto}`} alt="" className="h-full w-full object-contain mix-blend-multiply" />
             </div>
             <p className="mt-2.5 text-[17px] font-semibold">{nombre}</p>
             <p className="text-[15px] text-[#6e6e73]">{precio}</p>
@@ -334,7 +334,7 @@ export function HiloRojoScreen() {
   return (
     <div className="relative h-full overflow-hidden bg-[#262626] font-sans text-white">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/proyectos/hilo-rojo/portada.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img loading="lazy" src="/proyectos/hilo-rojo/portada.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/5 to-black/65" />
       <div className="relative flex h-[44px] items-center justify-between px-8 text-[12px]">
         <span className={`${serif.className} text-[17px]`}>

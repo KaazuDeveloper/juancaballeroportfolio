@@ -74,14 +74,8 @@ export const en: Record<string, string> = {
   // Cifras
   "De la base de datos": "From the database",
   "a la pantalla.": "to the screen.",
-  "plataformas": "platforms",
-  "Windows, web, Android e iOS": "Windows, web, Android and iOS",
-  "empresas": "companies",
-  "Españolas e italianas": "Spanish and Italian",
-  "países": "countries",
-  "España e Italia": "Spain and Italy",
-  "idiomas": "languages",
-  "Español, inglés e italiano": "Spanish, English and Italian",
+  "He trabajado en tres empresas, dos en Córdoba y una en Italia, haciendo software para Windows, web, Android e iOS. Hablo español, inglés e italiano.":
+    "I have worked for three companies, two in Córdoba and one in Italy, building software for Windows, web, Android and iOS. I speak Spanish, English and Italian.",
 
   // Cómo trabajo
   "Cómo trabajo.": "How I work.",

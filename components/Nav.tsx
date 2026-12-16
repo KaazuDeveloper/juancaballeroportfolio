@@ -47,7 +47,7 @@ export function Nav() {
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-        className="pointer-events-auto flex h-12 items-center gap-1 rounded-full max-[374px]:gap-0.5 border border-ink/[0.06] bg-card/85 dark:border-white/10 pl-1.5 pr-1.5 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] backdrop-blur-md"
+        className="pointer-events-auto flex h-12 items-center gap-1 rounded-full max-[374px]:gap-0.5 border border-ink/[0.06] bg-card dark:border-white/10 pl-1.5 pr-1.5 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)]"
       >
         <a href="#top" aria-label={t("Inicio")} className="hidden items-center sm:flex gap-2.5 sm:pr-2">
           <span className="flex size-9 items-center justify-center rounded-full bg-ink text-[13px] font-semibold tracking-[-0.02em] text-paper">
