@@ -437,7 +437,7 @@ export function TrasLaPantallaMovilScreen() {
     <img
       loading="lazy"
       src="/proyectos/tras-la-pantalla/hoja-movil.webp"
-      alt={t("Hoja de personaje en el móvil, con aspecto de pergamino")}
+      alt={t("Hoja de personaje de una maga en el móvil")}
       className="h-full w-full object-cover object-top"
     />
   );

@@ -176,7 +176,7 @@ export const en: Record<string, string> = {
     "SRD 5.2.1 rulebook with spells by class, feats and magic items, illustrated with original SVG drawings.",
   "Pantalla de combate de Tras la pantalla: ronda 3, le toca al dragón rojo, con el orden de turnos y la vida de cada uno":
     "Tras la pantalla's combat screen: round 3, the red dragon's turn, with the turn order and everyone's hit points",
-  "Hoja de personaje en el móvil, con aspecto de pergamino": "Character sheet on a phone, styled as parchment",
+  "Hoja de personaje de una maga en el móvil": "A wizard's character sheet on a phone",
   "El más reciente": "Latest",
   "criaturas del SRD": "SRD creatures",
   "escenas de música": "music scenes",
