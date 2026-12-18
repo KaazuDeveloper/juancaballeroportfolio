@@ -160,20 +160,23 @@ export const en: Record<string, string> = {
   // Tras la pantalla
   "App para másteres de rol": "App for tabletop game masters",
   "Proyecto personal, para jugar con mi hermana y mi grupo": "Personal project, to play with my sister and my group",
-  "El kit del máster para partidas de Dungeons & Dragons: tiendas, personajes y mapas al momento, un tablero con hechizos, música que se compone sola y la campaña compartida con los jugadores.":
-    "The game master's kit for Dungeons & Dragons sessions: instant shops, characters and maps, a board with spells, music that composes itself and a campaign shared with the players.",
-  "Generadores de tiendas, PNJ y mapas (interiores, mazmorras, cuevas, campo y ciudad) dibujados en SVG.":
-    "Generators for shops, NPCs and maps (interiors, dungeons, caves, countryside and city) drawn in SVG.",
-  "Tablero con cuadrícula, fichas que se arrastran y áreas de conjuros que calculan a quién afectan.":
-    "Grid board with draggable tokens and spell areas that work out who they affect.",
+  "El kit del máster para partidas de Dungeons & Dragons: combate, tiendas, personajes y mapas al momento, el reglamento de 2024 en español, música que se compone sola y la campaña compartida con los jugadores.":
+    "The game master's kit for Dungeons & Dragons sessions: combat, instant shops, characters and maps, the 2024 rules in Spanish, music that composes itself and a campaign shared with the players.",
+  "Generadores de tiendas, PNJ y mapas de veintidós tipos (mazmorras, minas, bosques, costas, barcos, castillos, tabernas…) dibujados en SVG.":
+    "Generators for shops, NPCs and twenty-two kinds of map (dungeons, mines, forests, coasts, ships, castles, taverns…) drawn in SVG.",
+  "Combate con orden de turnos, vida y estados, y hojas de personaje que los jugadores llevan en el móvil.":
+    "Combat tracker with turn order, hit points and conditions, and character sheets that players keep on their phones.",
   "Música y ambiente sintetizados en el navegador con Web Audio, sin un solo archivo de sonido, y efectos para cada acción.":
     "Music and ambience synthesised in the browser with Web Audio, without a single sound file, plus effects for every action.",
   "Campañas en Firebase: cuentas de Google, cuaderno con relaciones, envíos al móvil de los jugadores y chat privado por enlace.":
     "Campaigns on Firebase: Google accounts, a notebook with linked entries, content sent to players' phones and private chat by link.",
   "Escáner de fichas de personaje con la API de Gemini y visor de manuales en PDF con PDF.js.":
     "Character sheet scanner using the Gemini API and a PDF rulebook viewer built with PDF.js.",
-  "Seis estilos de color, buscador global, visita guiada y diseño pensado primero para el móvil.":
-    "Six colour themes, global search, a guided tour and a mobile-first design.",
+  "Reglamento del SRD 5.2.1 con conjuros por clase, dotes y objetos mágicos, ilustrado con dibujos propios en SVG.":
+    "SRD 5.2.1 rulebook with spells by class, feats and magic items, illustrated with original SVG drawings.",
+  "Pantalla de combate de Tras la pantalla: ronda 3, le toca al dragón rojo, con el orden de turnos y la vida de cada uno":
+    "Tras la pantalla's combat screen: round 3, the red dragon's turn, with the turn order and everyone's hit points",
+  "Hoja de personaje en el móvil, con aspecto de pergamino": "Character sheet on a phone, styled as parchment",
   "El más reciente": "Latest",
   "criaturas del SRD": "SRD creatures",
   "escenas de música": "music scenes",
